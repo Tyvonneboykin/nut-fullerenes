@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\title{Infinite families of nut fullerenes\\ with bipartite edge frustration 6, 8 and 10}
+\author{Tyvonne Boykin\\[2pt]
+\normalsize Von Base Enterprises\\
+\normalsize \texttt{support@vonbase.com}}
+\date{29 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A nut graph is a graph whose adjacency matrix has a one-dimensional kernel spanned by a vector with no zero entry.
+The bipartite edge frustration of a graph is the least number of edges whose deletion makes it bipartite. Ba\v{s}i\'c and
+Fowler conjectured in 2026 that for every even $k\ge6$ there are infinitely many nut fullerenes with bipartite edge
+frustration $k$. We prove this for $k=6$, $8$ and $10$. The fullerenes are tubes with a fixed cap at each end. The proof
+is a finite exact computation: over a small finite field one layer of the tube acts on the kernel as an invertible matrix,
+which has finite order, so the nullity repeats with the length of the tube; and an integer kernel vector whose values
+repeat along the tube can be extended to all longer tubes. The conjecture remains open for $k\ge12$.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 05C50, 05C92, 05C10.\quad
+\textbf{Keywords:} nut graph, fullerene, nullity, bipartite edge frustration, transfer matrix.
+
+\section{Introduction}
+
+A \emph{fullerene} is a cubic plane graph all of whose faces are pentagons or hexagons; it has exactly $12$ pentagons.
+We call its vertices \emph{atoms}. A \emph{nut graph}~\cite{sciriha98} is a graph with at least two vertices whose
+adjacency matrix $A$ has nullity one and whose kernel is spanned by a vector with no zero entry. Nut fullerenes were
+studied by Sciriha and Fowler~\cite{sciriha07,sciriha08}; in H\"uckel theory the kernel vector is the single nonbonding
+orbital, and it is spread over every atom.
+
+The \emph{bipartite edge frustration} $\varphi(G)$ is the least number of edges whose deletion makes $G$ bipartite. For
+fullerenes it was introduced by Do\v{s}li\'c and Vuki\v{c}evi\'c~\cite{doslic}, who showed $\varphi(G)\ge6$. Ba\v{s}i\'c and
+Fowler~\cite{basic} studied it for nut graphs. Among nut fullerenes with at most $240$ atoms they found the values
+$6,7,8,10,12,14,16$, and they conjectured the following.
+
+\begin{conjecture}[{\cite[Conjecture~46]{basic}}]\label{conj}
+For every even $k\ge6$ there are infinitely many nut fullerenes with bipartite edge frustration $k$.
+\end{conjecture}
+
+We prove three cases. A fullerene is described by a \emph{face spiral}~\cite{atlas}, a sequence of face sizes in which each
+face is attached to the previous face and to the earliest face that still has a free side. For a sequence $c$ let $\rev(c)$ be $c$ read
+backwards, and let $6^L$ stand for $L$ hexagons in a row.
+
+\begin{theorem}\label{thm:main}
+For each row of Table~\ref{tab:families} and every integer $r\ge0$, the face spiral $c\,6^{L}\,\rev(c)$ with $L$ as in the
+table closes to a fullerene with $n$ atoms that is a nut graph and has bipartite edge frustration $k$. In particular
+Conjecture~\ref{conj} holds for $k=6$, $k=8$ and $k=10$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{clll}
+\toprule
+$k$ & cap $c$ & $L$ & $n$\\
+\midrule
+$6$  & $556656566655$       & $68+480r$    & $180+960r$\\
+$8$  & $55665666555$        & $58+4800r$   & $156+9600r$\\
+$10$ & $666555665666666655$ & $62+94380r$  & $192+188760r$\\
+\bottomrule
+\end{tabular}
+\caption{The three families.}\label{tab:families}
+\end{table}
+
+The proof is computer-assisted. The computation is finite and exact (integers and integers modulo a prime), and takes
+less than a minute. Section~\ref{sec:tubes} describes the tubes, Section~\ref{sec:transfer} gives the two
+arguments that reduce infinitely many tubes to one, Section~\ref{sec:frustration} treats the frustration, and
+Section~\ref{sec:computation} lists what was computed.
+
+\section{Capped tubes}\label{sec:tubes}
+
+Fix a cap $c$ from Table~\ref{tab:families}. Number the faces of a spiral $1,2,3,\dots$ in order. While a spiral is being
+wound up, its \emph{boundary} is the cyclic list of faces that still have free sides, together with the number of free
+sides of each, and a mark for the faces that have only two neighbours so far. Record the faces by how far back they lie, so that boundaries at
+different moments can be compared. How the winding continues, and which atoms and bonds arise, depends only on the boundary and on the sizes of the faces still to come.
+
+After the cap, only hexagons are added, and the boundary repeats: there are $m$ and $P$, given in Table~\ref{tab:data},
+such that the boundary after face $e$ and after face $e+P$ is the same for every $e\ge m$ in the hexagonal part. Therefore, if
+$c\,6^{L}\,\rev(c)$ closes to a fullerene and $L$ is large enough for the hexagonal part to reach face $m$, then so does
+$c\,6^{L+P}\,\rev(c)$. We call $P$ consecutive hexagons a \emph{layer}; it carries $2P$ atoms. Let $G_t$ be the resulting
+fullerene with $t$ layers between its first and its last \emph{cut}, where the cuts are placed as follows.
+
+An atom lies on three faces; we say that it is \emph{born} with the last of them. Put $e_j=m+jP$, and let $V_j$ be
+the set of atoms born with a face of number at most $e_j$. The $j$th cut separates $V_j$ from the other atoms. Let $I_j$ be the
+set of atoms of $V_j$ with a neighbour outside $V_j$, and $O_j$ the set of atoms outside $V_j$ with a neighbour in $V_j$.
+Adding $P$ to all face numbers maps a neighbourhood of the $j$th cut to a neighbourhood of the $(j+1)$st cut. We use this
+map to identify all the sets $I_j$ with each other, and all the sets $O_j$, and we write $K=|I_j|+|O_j|$. Likewise the
+part of $G_t$ outside $V_t$ is the same for all $t$. (One could cut after any later face instead of face $m$. The position matters: for some positions $K$ is larger and
+condition (a) of Proposition~\ref{prop:nut} fails.)
+
+\section{From one tube to infinitely many}\label{sec:transfer}
+
+Let $\F$ be a field. A kernel vector of $G_t$ is an assignment $x$ of elements of $\F$ to the atoms such that at every atom
+the values of its three neighbours add up to $0$; we call this condition the \emph{equation} at the atom. The \emph{state} of $x$
+at the $j$th cut is its restriction to $I_j\cup O_j$, a vector in $\F^K$.
+
+Consider the atoms of the layer $V_{j+1}\setminus V_j$. Their equations involve only values in the layer, in $I_j$
+and in $O_{j+1}$. We say that the layer is \emph{regular over $\F$} if
+for every state $s\in\F^K$ at the $j$th cut there is exactly one assignment to the layer, to $O_j$ and to $O_{j+1}$ that agrees with $s$ and
+satisfies the equations of the layer. In that case the state at the $(j+1)$st cut is $Ts$ for a linear map
+$T\colon\F^K\to\F^K$, the same for every $j$.
+
+\begin{lemma}\label{lem:nullity}
+Let $\F=\F_p$ and suppose that the layer is regular and that $T$ is invertible. Let $N\ge1$ satisfy $T^N=I$.
+Then for all $t\ge0$ the adjacency matrices of $G_t$ and $G_{t+N}$ have the same nullity over $\F_p$.
+\end{lemma}
+
+\begin{proof}
+Let $X$ be the space of assignments to $V_0\cup O_0$ that satisfy the equations at the atoms of $V_0$, and let $Y$ be the space of
+assignments to $I_t$ and the atoms outside $V_t$ that satisfy the equations at the atoms outside $V_t$. Neither depends on $t$. Let
+$\alpha\colon X\to\F_p^K$ and $\beta\colon Y\to\F_p^K$ be the restrictions to the first and to the last cut. By regularity, an element $x\in X$ extends in exactly one
+way over the $t$ layers, and its state at the last cut is $T^t\alpha(x)$. So the kernel of the adjacency matrix of $G_t$ is
+isomorphic to $\{(x,y)\in X\times Y: T^t\alpha(x)=\beta(y)\}$, which depends only on $T^t$.
+\end{proof}
+
+Since $T$ is an invertible matrix over a finite field, some $N\geq 1$ with $T^N=I$ always exists.
+
+\begin{lemma}\label{lem:splice}
+Let $z$ be a kernel vector of $G_t$ over $\Q$ with no zero entry, and suppose that its states at two cuts $j$ and $j+q$, with
+$0\le j<j+q\le t$, are equal. Then for every $r\ge0$ the graph $G_{t+qr}$ has a kernel vector over $\Q$ with no zero entry.
+\end{lemma}
+
+\begin{proof}
+It is enough to treat $r=1$ and to see that the new vector again has equal states at two cuts $q$ layers apart. In $G_{t+q}$ give the atoms of
+$V_{j+q}$ their values under $z$. Every atom outside $V_{j+q}$ corresponds, by subtracting $qP$ from its face numbers,
+to an atom of $G_t$ outside $V_j$; give it the value of that atom. Because the states of $z$ at the cuts $j$ and
+$j+q$ are equal, both rules give the same values on $I_{j+q}\cup O_{j+q}$. So the equation at each atom of
+$V_{j+q}$ is one that $z$ satisfies at the same atom of $G_t$, and the equation at each other atom is one that $z$ satisfies at the
+corresponding atom. All values are values of $z$, so none is zero. The states at the cuts $j$ and $j+q$ are still equal.
+\end{proof}
+
+\begin{proposition}\label{prop:nut}
+Suppose that for some $t_0$, some prime $p$ and some $q\ge1$
+\begin{enumerate}
+\item[(a)] the layer is regular over $\F_p$ and $T$ is invertible, with $T^N=I$;
+\item[(b)] the adjacency matrix of $G_{t_0}$ has nullity $1$ over $\F_p$;
+\item[(c)] $G_{t_0}$ has a kernel vector over $\Q$ with no zero entry whose states at two cuts $q$ layers apart are equal.
+\end{enumerate}
+Then $G_t$ is a nut graph for $t=t_0+\lcm(q,N)\,r$ and every $r\ge0$.
+\end{proposition}
+
+\begin{proof}
+By (c) and Lemma~\ref{lem:splice}, $G_t$ has a kernel vector with no zero entry, so its nullity over $\Q$ is at least $1$. By (a), (b)
+and Lemma~\ref{lem:nullity} its nullity over $\F_p$ is $1$. The rank of an integer matrix over $\F_p$ is at most its rank over $\Q$,
+so the nullity over $\Q$ is at most $1$. Hence it is $1$, and the kernel is spanned by a vector with no zero entry.
+\end{proof}
+
+\section{The frustration}\label{sec:frustration}
+
+For a plane graph, $\varphi$ is the least total length of paths in the dual graph that join its odd faces in
+pairs~\cite{hadlock,doslic}. For a fullerene it is therefore the least cost of a perfect matching of the $12$
+pentagons, where the cost of a pair is the distance of the two faces in the dual. Each cap contains six of the pentagons.
+
+\begin{lemma}\label{lem:frustration}
+Let $\ell$ be the number of faces of $c$, and suppose that in every fullerene $c\,6^{L}\,\rev(c)$ the numbers of two adjacent faces
+differ by at most $\sigma$. Let $L_0\ge2\sigma+P$ be such that $2\lceil(L_0+1)/\sigma\rceil>k$ and $c\,6^{L_0}\,\rev(c)$ closes to a fullerene with $\varphi=k$ in which any two pentagons of
+the same cap have distance at most $4$. Then $\varphi=k$ for every fullerene $c\,6^{L}\,\rev(c)$ with $L\ge L_0$ and $L\equiv L_0\pmod P$.
+\end{lemma}
+
+\begin{proof}
+Let $L$ be as stated. The numbers of two pentagons from different caps differ by at least $L+1$, so their distance is at least
+$\lceil(L+1)/\sigma\rceil$. A cap has six pentagons, an even number, so a perfect matching contains an even number of pairs with one pentagon in each
+cap. If there are any, its cost is at least $2\lceil(L+1)/\sigma\rceil>k$. So it suffices to show that the
+distance between two pentagons of the same cap is the same for $L$ and for $L_0$.
+
+A path of length at most $4$ between two pentagons stays within distance $2$ of one of them. So for pentagons of the first cap it visits only the first
+$\ell+2\sigma$ faces, and for pentagons of the second cap only the last $\ell+2\sigma$ faces. When a face is added to a spiral it is joined to earlier
+faces only, and which ones depends only on the boundary and on its size. So the adjacencies among the first $\ell+2\sigma$ faces do not depend on $L$. The last
+$\ell+2\sigma$ faces begin in the hexagonal part after face $m$, where the boundary repeats every $P$ faces, and $L\equiv L_0\pmod P$; so the adjacencies among them do
+not depend on $L$ either. Hence the paths of length at most $4$ between pentagons of the same cap are the same for $L$ and for $L_0$.
+\end{proof}
+
+\section{The computation}\label{sec:computation}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccccccccc}
+\toprule
+$k$ & $m$ & $P$ & $2P$ & $K$ & $\sigma$ & $p$ & $N$ & $q$ & $t_0$ & atoms of $G_{t_0}$\\
+\midrule
+$6$  & $12$ & $8$  & $16$ & $16$ & $9$  & $5$ & $60$   & $3$ & $8$ & $180$\\
+$8$  & $12$ & $8$  & $16$ & $16$ & $9$  & $7$ & $600$  & $3$ & $7$ & $156$\\
+$10$ & $18$ & $10$ & $20$ & $20$ & $11$ & $3$ & $9438$ & $3$ & $6$ & $192$\\
+\bottomrule
+\end{tabular}
+\caption{Data of the certificates: face $m$ after which the boundary repeats, faces and atoms per layer, length $K$ of a state, bound $\sigma$ on the difference of
+adjacent face numbers, prime $p$, order $N$ of $T$ over $\F_p$, period $q$ of the kernel vector, and number $t_0$ of layers
+and atoms of the starting fullerene.}\label{tab:data}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For each row of Table~\ref{tab:families} the following was checked by computer, with the data of Table~\ref{tab:data}.
+\begin{enumerate}
+\item The spiral with $r=0$ closes to a fullerene $G_{t_0}$, and the boundaries after faces $m$ and $m+P$ are the same.
+\item The layer is regular over $\F_p$, the matrix $T$ is invertible, and $T^N=I$.
+\item The adjacency matrix of $G_{t_0}$ has rank $n-1$ over $\F_p$.
+\item $G_{t_0}$ has an integer kernel vector with no zero entry, checked in exact arithmetic, whose states at two cuts $q=3$ layers apart are equal.
+\item We have $\varphi(G_{t_0})=k$. Two pentagons of the same cap have distance at most $4$. Adjacent faces of $G_{t_0}$ differ in number by at most $\sigma$; as the
+boundary repeats, the same holds for all longer tubes. With $L_0=68$, $58$ and $62$ we have $L_0\ge2\sigma+P$, and $2\lceil(L_0+1)/\sigma\rceil$ is $16$, $14$ and $12$, which is more than $k$.
+\end{enumerate}
+By items 1 to 4 and Proposition~\ref{prop:nut}, the fullerenes with $\lcm(3,N)\,r$ more layers than $G_{t_0}$ are nut graphs. As $3$ divides $N$ in each
+row, they have $2PN\,r$ more atoms, which gives the sizes in Table~\ref{tab:families}. By item 5 and Lemma~\ref{lem:frustration} they have frustration $k$.
+\end{proof}
+
+\paragraph{The kernel vectors.} In all three families the kernel vector has a simple form: scaled suitably, its
+entries are $\pm1$ and $\pm2$, and every atom has exactly one neighbour with entry $\pm2$, whose sign is opposite to that of its other two neighbours.
+So the atoms with entry $\pm2$ are joined in pairs, they are one third of all atoms, and $n$ is divisible by $6$. This property is local, so it
+passes from $G_{t_0}$ to the longer tubes by the construction in Lemma~\ref{lem:splice}. Not all nut fullerenes are of this
+kind: the list in~\cite[Table~4]{basic} contains nut fullerenes with $44$, $52$ and $160$ atoms.
+
+\paragraph{Checks.} The certificates were computed by two programs, the second written from the definitions without reference to the first. The second program also
+tested the nut property directly on whole graphs, by an integer kernel vector with no zero entry, checked exactly, and by nullity $1$ modulo a prime. This was done for the tubes with
+$84$, $132$, $180$ and $228$ atoms ($k=6$), with $60$, $108$, $156$, $204$, $492$ and $828$ atoms ($k=8$) and with $132$, $192$, $252$, $312$, $372$, $432$ and $492$ atoms ($k=10$),
+and for the case $r=1$ of each family, that is, for $1140$, $9756$ and $188952$ atoms. All are nut graphs.
+
+\paragraph{Denser families.} The families are much denser than Theorem~\ref{thm:main} says. The tubes with $84+48r$, $60+48r$ and $132+60r$ atoms, respectively, are nut graphs
+with $\varphi=k$ for all $0\le r\le498$, so up to more than $23{,}900$ atoms. Indeed, these sizes are $q=3$ layers apart, so Lemma~\ref{lem:splice} gives kernel vectors with no zero entry from
+$G_{t_0}$ on, and the few smaller tubes were tested directly. That the nullity is $1$ was checked modulo the prime $2^{61}-1$ with the map $T$. We expect this for every $r\ge0$.
+
+\paragraph{Open questions.} For $k\ge12$ we have no family. A computer search
+over tubes with equal caps of at most $30$ faces found none. Since the
+frustration of a cap is bounded in terms of the circumference of the tube, a proof of Conjecture~\ref{conj} along these lines needs tubes of
+growing circumference, and so a construction in place of a search.
+
+\paragraph{Code.} The programs are ancillary files of this paper. The second one, \texttt{recheck.py}, runs in a few seconds.
+
+\paragraph{Use of AI.} Claude, an AI model made by Anthropic, found the families, developed the proof, wrote both programs and drafted
+the text, under the direction of the author, who is responsible for the content.
+
+\begin{thebibliography}{9}\small
+\bibitem{basic} N. Ba\v{s}i\'c, P. W. Fowler, Bipartite edge frustration of nut graphs: proofs and constructions,
+\href{https://arxiv.org/abs/2610.15679}{arXiv:2610.15679} (2026).
+\bibitem{doslic} T. Do\v{s}li\'c, D. Vuki\v{c}evi\'c, Computing the bipartite edge frustration of fullerene graphs,
+\emph{Discrete Appl. Math.} \textbf{155} (2007), 1294--1301.
+\bibitem{atlas} P. W. Fowler, D. E. Manolopoulos, \emph{An Atlas of Fullerenes}, Dover Publications, 2007.
+\bibitem{hadlock} F. Hadlock, Finding a maximum cut of a planar graph in polynomial time, \emph{SIAM J. Comput.} \textbf{4} (1975), 221--225.
+\bibitem{sciriha07} I. Sciriha, P. W. Fowler, Nonbonding orbitals in fullerenes: Nuts and cores in singular polyhedral graphs,
+\emph{J. Chem. Inf. Model.} \textbf{47} (2007), 1763--1775.
+\bibitem{sciriha08} I. Sciriha, P. W. Fowler, On nut and core singular fullerenes, \emph{Discrete Math.} \textbf{308} (2008), 267--276.
+\bibitem{sciriha98} I. Sciriha, I. Gutman, Nut graphs: Maximally extending cores, \emph{Util. Math.} \textbf{54} (1998), 257--272.
+\end{thebibliography}
+
+\end{document}
