@@ -1,45 +1,44 @@
-# Infinite families of nut fullerenes with bipartite edge frustration 6, 8 and 10
+# Infinite families of uniform nut fullerenes
 
-Tyvonne Boykin, Von Base Enterprises. First made public on 31 December 2026.
+Tyvonne Boykin, Von Base Enterprises. 2 January 2027. Replaces the paper posted here on 31 December 2026.
 
-**Paper:** [nut-fullerenes.pdf](nut-fullerenes.pdf) (5 pages), LaTeX source: [nut-fullerenes.tex](nut-fullerenes.tex)
+**Paper:** [uniform-nut-fullerenes.pdf](uniform-nut-fullerenes.pdf), LaTeX source: [uniform-nut-fullerenes.tex](uniform-nut-fullerenes.tex)
+
+## Correction, 2 January 2027
+
+The first paper posted here, "Infinite families of nut fullerenes with bipartite edge frustration 6, 8 and 10", had two errors:
+
+1. **It said the conjecture of Bašić and Fowler remains open for k >= 12.** Qwert-ly had already posted a [Lean proof for every even k >= 6](https://github.com/lefttosolve2/open-math-agents/pull/351716) on 24 December 2026. We had missed it. The cases k = 6, 8 and 10 were therefore not new either.
+2. **Its proof had a gap.** Section 2 matched the cuts of the tube atom by atom, which fails at the first cut. The three families are correct. They are part of series B, C and D of the new paper, which proves them another way.
+
+The old paper and its programs are kept in [superseded-2026-12-31](superseded-2026-12-31).
 
 ## The result
 
-N. Bašić and P. W. Fowler ([arXiv:2610.15679](https://arxiv.org/abs/2610.15679), Conjecture 46) conjectured that for every even k >= 6 there are infinitely many nut fullerenes with bipartite edge frustration k.
+A nut graph is a graph whose adjacency matrix has a one-dimensional kernel spanned by a vector with no zero entry. In 2007 Sciriha and Fowler described two series of tubular fullerenes and found by computer that all members with at most 1000 atoms are nut graphs. They had no proof for all lengths. The paper proves it for every member of both series, and for two further series:
 
-The paper proves this for **k = 6, 8 and 10**. The conjecture remains open for k >= 12.
+| Series | Atoms, for every r >= 0 | Bipartite edge frustration |
+|---|---|---|
+| First series of Sciriha and Fowler | 48 + 12r | 6 |
+| Second series of Sciriha and Fowler | 60 + 48r (two shapes), 84 + 48r | 6 |
+| C | 60 + 48r | 8 |
+| D | 132 + 60r | 10 |
 
-A nut graph is a graph whose adjacency matrix has a one-dimensional kernel spanned by a vector with no zero entry. The bipartite edge frustration is the least number of edges whose deletion makes the graph bipartite.
-
-Each fullerene is a tube with the same cap at both ends. Its face spiral is the cap, then L hexagons, then the cap reversed. For every integer r >= 0:
-
-| k | Cap | L | Atoms |
-|---|---|---|---|
-| 6 | 556656566655 | 68 + 480r | 180 + 960r |
-| 8 | 55665666555 | 58 + 4800r | 156 + 9600r |
-| 10 | 666555665666666655 | 62 + 94380r | 192 + 188760r |
-
-## Why finitely many checks are enough
-
-1. **A full kernel vector survives.** An integer kernel vector with no zero entry has values that repeat along the tube, so the repeating part can be inserted again and again.
-2. **The nullity stays 1.** Modulo a small prime, one layer of the tube acts on the kernel as an invertible matrix. It has finite order, so the nullity modulo that prime repeats with the length of the tube, and the true nullity is never larger.
-3. **The frustration stays k.** Each cap holds six pentagons. A pairing of the pentagons that crosses the tube already costs more than k in the shortest tube.
+The paper does not claim the conjecture of Bašić and Fowler ([arXiv:2610.15679](https://arxiv.org/abs/2610.15679), Conjecture 46).
 
 ## Check it yourself
 
-Python 3 and numpy, a few seconds each:
+Python 3, standard library only, a few seconds:
 
 ```
 cd anc
-python recheck.py
-python dense.py
+python3 verify.py
 ```
 
-`recheck.py` checks every item in the proof with exact integer and modular arithmetic. It was written from the definitions, without reference to the first program (`prove_family.py`). See [anc/README.md](anc/README.md).
+See [anc/README.md](anc/README.md).
 
 ## Status
 
-The proof is computer-assisted. Claude, an AI model made by Anthropic, found the families, developed the proof, wrote the programs and drafted the text, under the direction of the author, who is responsible for the content. The work has not yet been peer reviewed, and no outside expert has checked it yet. Corrections are welcome: please open an issue.
+The proof is computer-assisted. Claude, an AI model made by Anthropic, found the proof, wrote the programs and drafted the text, under the direction of the author, who is responsible for the content. Separate AI sessions checked the proof with their own programs. No human expert has checked it yet. Corrections are welcome: please open an issue.
 
 Related work by the same author: [mostar-cut-edges](https://github.com/Tyvonneboykin/mostar-cut-edges).

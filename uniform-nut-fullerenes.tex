@@ -1,0 +1,246 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cW}{\mathcal{W}}
+
+\title{Infinite families of uniform nut fullerenes}
+\author{Tyvonne Boykin\\[2pt] \normalsize Von Base Enterprises\\ \normalsize \texttt{support@vonbase.com}}
+\date{2 January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A nut graph is a graph whose adjacency matrix has a one-dimensional kernel spanned by a vector with no zero entry. In 2007 Sciriha and Fowler
+described two series of tubular fullerenes and checked that the members with at most $1000$ atoms are nut graphs whose kernel vector has entries proportional to $1$, $1$, $-2$ around every
+atom. Whether the nullity stays one for all lengths was left without a proof. We prove it for every member of both series. In particular, for every multiple $n\ge48$ of $12$ there is a
+nut fullerene with $n$ atoms and bipartite edge frustration $6$. By the same method we prove that two further series, with $60+48r$ and $132+60r$ atoms for all $r\ge0$, consist of nut fullerenes with
+bipartite edge frustration $8$ and $10$. Uniqueness of the kernel vector follows from an integer quadratic form, one for each of eight subfamilies, which cannot decrease from one block of three layers of the tube to the next, is nonnegative at one
+cap and nonpositive at the other. The finitely many conditions on these forms are checked in exact arithmetic. The conjecture of Ba\v{s}i\'c and Fowler that there are infinitely many nut fullerenes of every even frustration $k\ge6$
+is not claimed here: a proof in Lean was posted on 24 December 2026 by a contributor known as Qwert-ly.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 05C50, 05C92, 05C10.\quad
+\textbf{Keywords:} nut graph, fullerene, nullity, nonbonding orbital, bipartite edge frustration, transfer matrix.
+
+\section{Introduction}
+
+A \emph{fullerene} is a cubic plane graph all of whose faces are pentagons or hexagons; it has exactly $12$ pentagons. We call its vertices \emph{atoms} and its edges \emph{bonds}. A
+\emph{nut graph}~\cite{sciriha98} is a graph with at least two vertices whose adjacency matrix has nullity one and whose kernel is spanned by a vector with no zero entry. In H\"uckel theory the kernel vector is
+the single nonbonding orbital, and in a nut graph it is spread over every atom. A nut fullerene is \emph{uniform} if the three neighbours of every atom carry values proportional to $1$, $1$, $-2$; then the number of atoms
+is a multiple of $6$~\cite{sciriha08}. Nut fullerenes are rare: there are $173$ among the $21\,627\,759\,707$ fullerenes with at most $250$ atoms~\cite{coolsaet}.
+
+Sciriha and Fowler~\cite[Section~3.2.6]{sciriha07} described two series of tubular fullerenes that contain many of the known examples. The first has $48, 60, 72,\dots$ atoms.
+The second starts from $60$ or $84$ atoms and grows by $24$ hexagons at a time. They found by computer that all members of both series with at most $1000$ atoms are uniform nut fullerenes. For the first series they wrote that they
+had ``no formal proof that the multiplicity of the zero eigenvalue remains at one'', although an infinite family appeared plausible; for the second they report the same computer check. We give a proof for both.
+
+A fullerene can be described by a \emph{face spiral}~\cite{atlas}, a sequence of face sizes in which each face is attached to the previous face and to the earliest face that still has a free side. We write $6^L$ for $L$ hexagons in a row. The
+\emph{bipartite edge frustration} $\varphi(G)$ is the least number of edges whose deletion makes $G$ bipartite; for fullerenes $\varphi(G)\ge6$~\cite{doslic}.
+
+\begin{theorem}\label{thm:main}
+For each row of Table~\ref{tab:families} and every integer $r\ge0$, the face spiral $c\,6^{L}\,c'$ with $L$ as in the table closes to a fullerene with $n$ atoms that is a uniform nut graph and has bipartite edge
+frustration $\varphi$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cllllc}
+\toprule
+row & cap $c$ & $L$ & cap $c'$ & $n$ & $\varphi$\\
+\midrule
+$A_1$ & $5555665665$ & $7+18r$ & $566565555$ & $48+36r$ & $6$\\
+$A_2$ & $5555665665$ & $12+18r$ & $5665665555$ & $60+36r$ & $6$\\
+$A_3$ & $5555665665$ & $18+18r$ & $5665665555$ & $72+36r$ & $6$\\
+\midrule
+$B_1$ & $55656656656665$ & $5+24r$ & $5666566566555$ & $60+48r$ & $6$\\
+$B_2$ & $55656656656665$ & $10+24r$ & $55655565$ & $60+48r$ & $6$\\
+$B_3$ & $55656656656665$ & $18+24r$ & $566556656565$ & $84+48r$ & $6$\\
+\midrule
+$C$ & $55665666555$ & $10+24r$ & $55566656655$ & $60+48r$ & $8$\\
+$D$ & $666555665666666655$ & $32+30r$ & $556666666566555666$ & $132+60r$ & $10$\\
+\bottomrule
+\end{tabular}
+\caption{The series. Rows $A$ form the first and rows $B$ the second series of Sciriha and Fowler. The caps of rows $C$ and $D$ are each other's reversals.}\label{tab:families}
+\end{table}
+
+Rows $A_1,A_2,A_3$ together are the first series: their pentagons stand at the places $1,2,3,4,7,10$, $\frac n2-6-\delta,\frac n2-3-\delta,\frac n2-1,\frac n2,\frac n2+1,\frac n2+2$ with $\delta=0,1,1$ in turn, as
+in~\cite{sciriha07}. They start with the isomers $48{:}16$, $60{:}43$ and $72{:}97$, and rows $B_1,B_2,B_3$ with $60{:}1196$, $60{:}1197$ and $84{:}19272$, in the numbering of~\cite{sciriha07}.
+
+\begin{corollary}\label{cor:twelve}
+For every multiple $n\ge48$ of $12$ there is a uniform nut fullerene with $n$ atoms and bipartite edge frustration $6$.
+\end{corollary}
+
+\paragraph{The conjecture of Ba\v{s}i\'c and Fowler.} In October 2026 Ba\v{s}i\'c and Fowler~\cite[Conjecture~46]{basic} conjectured that for every even $k\ge6$ there are infinitely many nut fullerenes with $\varphi=k$.
+On 24 December 2026 Qwert-ly~\cite{qwertly} posted a proof of this conjecture in Lean~4, with an explicit family for every even $k\ge6$. It was merged into the main branch of a public collection of machine-checked proofs. We have read the formal statement and the construction but have not recompiled the proof. So
+the existence of infinitely many nut fullerenes with $\varphi=6$, $8$ and $10$ is not new here. What we add is Theorem~\ref{thm:main}: the two series of 2007, and nut fullerenes for \emph{every} length of the tubes in
+Table~\ref{tab:families}. Section~\ref{sec:remarks} compares the graphs.
+
+\section{Capped tubes}\label{sec:tubes}
+
+Fix a row of Table~\ref{tab:families}. Number the faces of a spiral $1,2,3,\dots$ in order. Three faces that meet at an atom determine it, and two faces that share a bond determine the bond. An atom is \emph{born} with the last of its three
+faces. While the spiral is being wound up, its \emph{boundary} is the cyclic list of the faces that still have free sides, together with the number of free sides of each. We record a face by how far back it lies, so
+that boundaries at different moments can be compared. How the winding continues, and which atoms and bonds arise, depends only on the boundary and on the sizes of the faces still to come.
+
+After the cap $c$ only hexagons are added, and the boundary repeats: with the numbers $m$ and $P$ in Table~\ref{tab:data}, the boundaries after face $m$ and after face $m+P$ are the same. This is a computed fact. Since the boundary determines how the winding continues, the boundaries after face $e$ and after face $e+P$ are then the same for all $e\ge m$ in the hexagonal part. In
+each row $L$ grows in steps of $3P$. Hence all spirals of a row close to a fullerene once one of them does whose hexagonal part goes beyond face $m$. We call $P$ consecutive hexagons a \emph{layer}.
+How far back the earlier faces lie to which a new face is joined also depends only on the boundary. So there is a number $\sigma$, given in Table~\ref{tab:data}, such that in all members of the row the numbers of two adjacent faces differ by at most $\sigma$.
+
+Put $e_j=m+jP$ for all $j\ge0$ for which face $e_j$ is not beyond the last hexagon before the cap $c'$, and let $V_j$ be the set of atoms born with a face of number at most $e_j$. The $j$th \emph{cut} consists of the bonds between $V_j$ and the other atoms. Such a bond separates two faces with
+numbers at most $e_j$ that are neighbours on the boundary after face $e_j$, and any two neighbours on the boundary give such a bond. So adding $P$ to face numbers maps the bonds of the $j$th cut to those of the $(j+1)$st cut, and we use
+this map to identify all cuts with each other. Let $B$ be the number of bonds in a cut. Each of them has an \emph{inner} end in $V_j$ and an \emph{outer} end outside $V_j$.
+(Adding $P$ to face numbers also maps outer ends to outer ends, but it need not map inner ends to inner ends, because the third face at an inner end can lie in the cap. That is why we identify bonds and not atoms.) The $B$ outer ends are distinct, because an outer end has only one face with a number above $e_j$, and the other two faces determine the bond. The $B$ inner ends are distinct as well: this was checked at the cut $0$ and at later cuts
+of a long member, and whether two bonds of a cut share their inner end depends only on whether some face on the boundary has just two neighbours, both next to it on the boundary, which repeats with the boundary.
+
+An assignment $x$ of rational numbers to atoms satisfies the \emph{equation} at an atom if the values at its three neighbours add up to $0$; the kernel vectors are the assignments that satisfy all equations. The \emph{state} of $x$ at the
+$j$th cut is the vector in $\Q^{2B}$ of its values at the $B$ inner ends and at the $B$ outer ends.
+
+Cut the tube into a \emph{left part} $V_a$, a number of \emph{blocks} $V_{j+3}\setminus V_j$ of three layers, and a \emph{right part}, the atoms outside $V_b$, where $a\le b$ and $b-a$ is divisible by $3$. Since $\sigma<3P$, no bond belongs to two cuts that are three or more layers apart, so the bonds of the first cut of a block have their outer ends in the block and those of its last cut have their inner ends in it. Let $\cU$, $\cL$ and $\cW$ be the spaces of all assignments to the atoms of
+the left part, of a block, and of the right part, \emph{and to their neighbours}, that satisfy the equations at the atoms of the part. Elements of $\cU$ have a state at the cut $a$, elements of $\cW$ have one at the cut $b$, and an element $w\in\cL$ has a state $\alpha(w)$ at the first and a state
+$\beta(w)$ at the last cut of its block. By the repetition of the boundary, $\cL$, $\alpha$ and $\beta$ are the same for all blocks. If $a$ and the number of layers to the right of the cut $b$ are fixed, then $\cU$ and $\cW$ are the same for all $r$ as well.
+
+\section{The nullity is at most one}\label{sec:unique}
+
+\begin{proposition}\label{prop:form}
+Suppose that there is a quadratic form $H$ on $\Q^{2B}$ with the following properties.
+\begin{enumerate}
+\item[(a)] $H(\beta(w))\ge H(\alpha(w))$ for all $w\in\cL$, and $w=0$ is the only element with $\alpha(w)=0$ and $H(\beta(w))=H(\alpha(w))$.
+\item[(b)] $H\ge0$ on the states of $\cU$, and the $u\in\cU$ whose state $s$ has $H(s)=0$ form a space of dimension one.
+\item[(c)] $H\le0$ on the states of $\cW$, and only $0\in\cW$ has the state $0$.
+\end{enumerate}
+Then the adjacency matrix of the fullerene has nullity at most one, whatever the number of blocks.
+\end{proposition}
+
+\begin{proof}
+Let $x$ be a kernel vector and let $s_a,s_{a+3},\dots,s_b$ be its states at the cuts $a,a+3,\dots,b$. The restrictions of $x$ to the parts and their neighbours lie in $\cU$, $\cL$ and $\cW$. So
+\[
+0\le H(s_a)\le H(s_{a+3})\le\dots\le H(s_b)\le0,
+\]
+and equality holds everywhere. By (b) the restriction of $x$ to the left part and its neighbours lies in a space of dimension one that does not depend on $x$. Restriction is a linear map, so it remains to show that it is injective, that is, that $x=0$ if the restriction of $x$ is $0$. In that case $s_a=0$. By (a) $x$ vanishes on the first block and its neighbours, so $s_{a+3}=0$, and
+so on up to $s_b=0$. By (c) $x$ vanishes on the right part.
+\end{proof}
+
+A form as in the proposition can be expected when the tube is long: the solutions of the equations in an infinite tube are spanned by four that repeat after three layers and by others that grow or decay exponentially, and one can look for $H$
+as a sum of a positive form on the growing solutions, a negative form on the decaying ones and a form on the periodic ones. We found $H$ numerically in this way and rounded it to integers. The proof uses only that (a), (b) and (c) hold for the rounded form.
+
+\section{A kernel vector for every length}
+
+\begin{lemma}\label{lem:splice}
+Let $z$ be a kernel vector of a member $G$ of a row, such that its states at two cuts $j$ and $j+3$ are equal, and suppose that the values of $z$ at the three neighbours of every atom are proportional to $1,1,-2$. Then every longer member of the row has a kernel vector with the same property.
+\end{lemma}
+
+\begin{proof}
+It is enough to treat the next member $G^+$, which has three more layers, and to see that the new vector again has equal states at two cuts three layers apart. Give the atoms of $V_{j+3}$ in $G^+$ their values under $z$. An atom of $G^+$ outside $V_{j+3}$ is
+born after face $e_{j+3}$; by the repetition of the boundary, subtracting $3P$ from its face numbers gives an atom of $G$ outside $V_j$. Give it the value of that atom. The bonds between the two sets of atoms are those of the cut $j+3$. At the inner ends of these bonds the first
+rule gives the first half of the state of $z$ at the cut $j+3$, and at the outer ends the second rule gives the second half of its state at the cut $j$. Because the two states are equal, the equation at an atom of $V_{j+3}$ involves the same values as for $z$ at the same atom of $G$, and the equation at any
+other atom involves the same values as for $z$ at the corresponding atom of $G$. So the new vector is a kernel vector, and its values around every atom are values of $z$ around an atom. Its states at the cuts $j$ and $j+3$ are still equal.
+\end{proof}
+
+A vector as in the lemma has no zero entry, since every atom is a neighbour of some atom.
+
+\section{The frustration}\label{sec:frustration}
+
+For a plane graph, $\varphi$ is the least total length of paths in the dual graph that join its odd faces in pairs~\cite{hadlock,doslic}. For a fullerene it is therefore the least cost of a perfect matching of the $12$ pentagons, where the cost of a pair is
+the distance of the two faces in the dual. Each cap contains six of the pentagons.
+
+\begin{lemma}\label{lem:frustration}
+Let $\sigma$ be as in Section~\ref{sec:tubes}. Let the member with $L=L_0$ have $\varphi=k$, and let any two pentagons of the same cap have distance at most $4$ in it. If $L_0\ge2\sigma+P$ and
+$2\lceil(L_0+1)/\sigma\rceil>k$, then all longer members of the row have $\varphi=k$.
+\end{lemma}
+
+\begin{proof}
+Let $L\ge L_0$. The numbers of two pentagons from different caps differ by at least $L+1$, so their distance is at least $\lceil(L+1)/\sigma\rceil$. A cap has six pentagons, an even number, so a perfect matching contains an even number of pairs with one pentagon in each cap. If there are any, its cost is at least
+$2\lceil(L+1)/\sigma\rceil>k$. So it suffices to show that the distance between two pentagons of the same cap is the same for $L$ and for $L_0$.
+
+A path of length at most $4$ between two pentagons stays within distance $2$ of one of them. Let $\ell$ and $\ell'$ be the numbers of faces of $c$ and $c'$. For pentagons of the first cap such a path visits only the first $\ell+2\sigma$ faces, and for pentagons of the second cap only the last $\ell'+2\sigma$ faces. When a face is added to a
+spiral it is joined to earlier faces only, and which ones depends only on the boundary and on its size. So the adjacencies among the first $\ell+2\sigma$ faces do not depend on $L$. The last $\ell'+2\sigma$ faces begin in the hexagonal part after face $m$, since $m\le\ell+P$, and $L-L_0$ is a multiple of $P$; so the
+adjacencies among them do not depend on $L$ either. Hence the paths of length at most $4$ between pentagons of the same cap are the same for $L$ and for $L_0$.
+\end{proof}
+
+\section{The computation}\label{sec:computation}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccccrcc}
+\toprule
+row & $m$ & $P$ & $B$ & $a$ & layers after cut $b$ & $\max|H_{ij}|$ & $\sigma$ & $L_0$\\
+\midrule
+$A_1$ & $10$ & $6$ & $6$ & $1$ & $3$ & $71$ & $7$ & $25$\\
+$A_2$ & $10$ & $6$ & $6$ & $2$ & $0$ & $63$ & $7$ & $30$\\
+$A_3$ & $10$ & $6$ & $6$ & $3$ & $0$ & $788$ & $7$ & $36$\\
+$B_1$ & $14$ & $8$ & $8$ & $0$ & $0$ & $639$ & $9$ & $29$\\
+$B_2$ & $14$ & $8$ & $8$ & $1$ & $0$ & $64$ & $9$ & $34$\\
+$B_3$ & $14$ & $8$ & $8$ & $2$ & $0$ & $41$ & $9$ & $42$\\
+$C$ & $12$ & $8$ & $8$ & $1$ & $0$ & $118$ & $9$ & $58$\\
+$D$ & $18$ & $10$ & $10$ & $0$ & $3$ & $112030$ & $11$ & $62$\\
+\bottomrule
+\end{tabular}
+\caption{Data: face $m$ after which the boundary repeats, faces $P$ per layer, bonds $B$ per cut, position $a$ of the first cut used, number of complete layers between the cut $b$ and the right cap, largest entry of the integer matrix $H$, bound $\sigma$ on
+the difference of adjacent face numbers, and the $L_0$ used in Lemma~\ref{lem:frustration}.}\label{tab:data}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For each row the following was checked by computer in exact integer and rational arithmetic, with the data of Table~\ref{tab:data}.
+\begin{enumerate}
+\item The spirals close to fullerenes for the first values of $r$, beyond the point where the boundary has repeated. The boundaries after faces $m$ and $m+P$ are the same, the inner ends of the bonds of a cut are distinct, and $\sigma$ is as in the table.
+\item The integer matrix $H$ given in the file \texttt{certificates.json} satisfies (a), (b) and (c) of Proposition~\ref{prop:form}. Each condition says that a symmetric rational matrix of size at most $20$ is positive semidefinite, and that a certain linear map is injective on its null space or that this null space has dimension one.
+In all rows $\dim\cL=2B$, $\dim\cU=\dim\cW=B$, and the space of $w\in\cL$ with $H(\beta(w))=H(\alpha(w))$ has dimension $4$.
+\item A member $G$ to which Proposition~\ref{prop:form} applies has a kernel vector with values proportional to $1,1,-2$ around every atom and with equal states at the cuts $a$ and $a+3$.
+\item Every member shorter than $G$ has nullity one, with a kernel vector of the same kind.
+\item With $k$ the entry $\varphi$ of Table~\ref{tab:families}, we have $\varphi=k$ for all members with $L\le L_0$, and the assumptions of Lemma~\ref{lem:frustration} hold.
+\end{enumerate}
+By items 1 to 3, Proposition~\ref{prop:form} and Lemma~\ref{lem:splice}, all members from $G$ on have nullity one and a kernel vector with values proportional to $1,1,-2$ around every atom. Item 4 gives the same for the shorter ones. The frustration follows from item 5 and Lemma~\ref{lem:frustration}.
+\end{proof}
+
+\paragraph{Programs.} The program \texttt{verify.py} makes all these checks. It uses only the standard library of Python~3 and runs in a few seconds. The coordinates of $H$ are ordered as follows: the bonds of the cut $j$ are sorted by their pair of face numbers minus $e_j$; first come the values at the inner ends in this order, then those at the outer ends. The forms $H$ were found with separate programs, which are not needed for the proof.
+
+\section{Remarks}\label{sec:remarks}
+
+\paragraph{The graphs of Qwert-ly.} The graphs in~\cite{qwertly} are also tubes. For integers $t\ge1$, $1\le b\le3$ with $t+1\equiv b\pmod3$ and $q\equiv0\pmod3$ with $q\ge2(t+b)+12$ there is a fullerene $S(t,b,q)$ with $4q(t+1)-12$ atoms and $\varphi=2(t+b)$ that has a kernel vector with entries $1$ and $-2$. The nullity is proved
+to be one when $q-6$ is a multiple of the order of a certain matrix over the field with $13$ elements. For the parameters used there with $k=6$, $8$ and $10$, namely $(t,b)=(1,2)$, $(3,1)$ and $(2,3)$, we computed these orders as $168$, $11\,324\,406$ and $1092$. So the numbers of atoms covered by that proof are
+$36+1344j$, $84+181\,190\,496j$ and $60+13\,104j$ with $j\ge1$.
+
+For $k=6$ these numbers of atoms also occur in row $B_3$, and the graphs may be the same: we checked that $S(1,2,18)$ and $S(1,2,30)$ are isomorphic to the members of row $B_3$ with $132$ and $228$ atoms. For $k=8$ there is no overlap with row~$C$, because $16q-12\equiv36$ and $60+48r\equiv12\pmod{48}$. For $k=10$ some numbers
+of atoms agree with row~$D$; we checked that $S(2,3,27)$ is not isomorphic to the member of row $D$ with $312$ atoms, and did not compare longer tubes.
+
+The definition of $S(t,b,q)$ also gives cubic graphs for the smaller values $q\ge6$ that we tried. For $k=2(t+b)$ with $6\le k\le18$, where $b=2,1,3$ for $k\equiv0,2,4\pmod6$, and all $q\equiv0\pmod3$ with $6\le q\le45$, we found by computer that $S(t,b,q)$ has nullity one. This suggests that the condition on $q-6$ is not needed. Proposition~\ref{prop:form} should apply to these graphs too. We do not pursue this here.
+The computations of this section are in \texttt{compare\_strips.py}. They are not part of the proof of Theorem~\ref{thm:main}.
+
+\paragraph{Open questions.} Sciriha and Fowler asked whether every uniform nut fullerene can be extended to a series of tubes, and whether there are similar series of nut fullerenes that are not uniform. We do not know. It would also be good to have a form $H$ given by a formula, and a proof without a computer.
+
+\paragraph{Use of AI and status.} Claude, an AI model made by Anthropic, found the proof, wrote the programs and drafted the text, under the direction of the author, who is responsible for the content. A first version of this work, posted on 31 December 2026 at
+\href{https://github.com/Tyvonneboykin/nut-fullerenes}{github.com/Tyvonneboykin/nut-fullerenes}, treated only sparse subfamilies of rows $B_3$, $C$ and $D$ and did not mention~\cite{qwertly}; the present paper replaces it. An outside review of that version pointed out an error in the
+identification of the cuts, proposed to cover all lengths by exact matrix inequalities, and drew attention to~\cite{qwertly}. The argument given here was worked out without use of the proof in that review. The written proof and the certificates were checked by a separate instance of an AI system with its own programs. No human expert has checked this paper so far.
+
+\begin{thebibliography}{9}\small
+\bibitem{basic} N. Ba\v{s}i\'c, P. W. Fowler, Bipartite edge frustration of nut graphs: proofs and constructions,
+\href{https://arxiv.org/abs/2610.15679}{arXiv:2610.15679} (2026).
+\bibitem{coolsaet} K. Coolsaet, P. W. Fowler, J. Goedgebeur, Generation and properties of nut graphs, \emph{MATCH Commun. Math. Comput. Chem.} \textbf{80} (2018), 423--444;
+\href{https://arxiv.org/abs/1709.04254}{arXiv:1709.04254}.
+\bibitem{doslic} T. Do\v{s}li\'c, D. Vuki\v{c}evi\'c, Computing the bipartite edge frustration of fullerene graphs,
+\emph{Discrete Appl. Math.} \textbf{155} (2007), 1294--1301.
+\bibitem{atlas} P. W. Fowler, D. E. Manolopoulos, \emph{An Atlas of Fullerenes}, Dover Publications, 2007.
+\bibitem{hadlock} F. Hadlock, Finding a maximum cut of a planar graph in polynomial time, \emph{SIAM J. Comput.} \textbf{4} (1975), 221--225.
+\bibitem{qwertly} Qwert-ly, Nut fullerenes with prescribed even frustration, Lean~4 proof \texttt{proofs/nut-fullerenes-every-even-frustration.lean} in the repository
+\href{https://github.com/lefttosolve2/open-math-agents}{github.com/lefttosolve2/open-math-agents}, 24 December 2026; read at commit \texttt{b32f2561}.
+\bibitem{sciriha07} I. Sciriha, P. W. Fowler, Nonbonding orbitals in fullerenes: Nuts and cores in singular polyhedral graphs,
+\emph{J. Chem. Inf. Model.} \textbf{47} (2007), 1763--1775.
+\bibitem{sciriha08} I. Sciriha, P. W. Fowler, On nut and core singular fullerenes, \emph{Discrete Math.} \textbf{308} (2008), 267--276.
+\bibitem{sciriha98} I. Sciriha, I. Gutman, Nut graphs: Maximally extending cores, \emph{Util. Math.} \textbf{54} (1998), 257--272.
+\end{thebibliography}
+
+\end{document}
